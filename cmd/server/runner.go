@@ -2,6 +2,7 @@ package main
 
 import (
 	"blog-api/internal/infra/app"
+	"blog-api/internal/infra/config"
 	"blog-api/internal/infra/db"
 	"log"
 
@@ -13,16 +14,18 @@ import (
 func main() {
 	err := godotenv.Load()
 	if err != nil {
-		log.Println("file env not found")
+		log.Fatal("file env not found")
 	}
 
 	if err:= db.InitDB(); err != nil {
 		log.Fatal("unable to connect to db")
 	}
-	log.Println(db.DB)
+	log.Println("Connect to database successful")
 
 	application := app.NewApplication()
-	if err := application.Run(":8080"); err !=nil {
+	cfg := config.NewConfig()
+	log.Printf("Server running on port %s\n", cfg.Server.Port)
+	if err := application.Run(":" + cfg.Server.Port); err !=nil {
 		log.Fatal(err)
 	}
 }

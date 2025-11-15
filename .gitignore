@@ -1,0 +1,27 @@
+# --- Secrets & Environment (QUAN TRỌNG NHẤT) ---
+.env
+.env.*
+*.env
+
+# --- IDE & Editor Config (Cấu hình cá nhân) ---
+# Folder .qodo như trong ảnh của bạn
+.qodo/
+# VS Code
+.vscode/
+# GoLand / IntelliJ
+.idea/
+
+# --- Go Build Artifacts (File chạy sau khi build) ---
+# Bỏ qua folder bin nếu bạn build ra đó
+/bin/
+# Bỏ qua các file thực thi (.exe trên windows)
+*.exe
+*.test
+*.out
+
+# --- Dependencies (Tùy chọn, thường Go dùng go.mod nên không cần up vendor) ---
+vendor/
+
+# --- OS Files (File rác hệ thống) ---
+.DS_Store
+Thumbs.db

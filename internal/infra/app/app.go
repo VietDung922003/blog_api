@@ -3,10 +3,13 @@ package app
 import (
 	"blog-api/internal/controller/http"
 	"blog-api/internal/controller/http/handlers"
-	"blog-api/internal/controller/http/handlers/post/route"
+	routeauth "blog-api/internal/controller/http/handlers/auth"
+	routepost "blog-api/internal/controller/http/handlers/post"
+	routeuser "blog-api/internal/controller/http/handlers/user"
 	"blog-api/internal/core/port"
 	services "blog-api/internal/core/service"
 	"blog-api/internal/infra/db"
+	"blog-api/internal/pkg/auth"
 
 	"github.com/gin-gonic/gin"
 )
@@ -20,11 +23,15 @@ func NewApplication() *Application {
 	r := gin.Default()
 
 	repos := port.NewRepository(db.DB)
-	servicess := services.NewServices(repos)
+	token := auth.NewJWTService()
+	servicess := services.NewServices(repos, token)
 	handlerss := handlers.NewHandler(servicess)
-	postRouters := route.NewPostRoutes(handlerss.PostHandler)
+	postRouters := routepost.NewPostRoutes(handlerss.PostHandler)
+	userRouters := routeuser.NewUserRoutes(handlerss.UserHandler)
+	authRouters := routeauth.NewAuthRoutes(handlerss.AuthHandler)
 
-	http.RegisterRoutes(r, postRouters)
+
+	http.RegisterRoutes(r,token ,postRouters, userRouters, authRouters)
 
 
 	return &Application{

@@ -68,6 +68,6 @@ func InitDB() error {
 
 func migrate() error {
 	return DB.AutoMigrate(
-		&entity.Post{},
+		&entity.Post{},&entity.User{},
 	)
 }

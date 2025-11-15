@@ -14,8 +14,13 @@ type DatabaseConfig struct {
 	SSLMode  string
 }
 
+type ServerConfig struct {
+	Port string
+}
+
 type Config struct {
 	DB DatabaseConfig
+	Server ServerConfig
 }
 
 func NewConfig() *Config {
@@ -27,6 +32,9 @@ func NewConfig() *Config {
 			Password: utils.GetEnv("DB_PASSWORD", "postgres"),
 			DBName: utils.GetEnv("DB_NAME", "myapp"),
 			SSLMode: utils.GetEnv("DB_SSLMODE", "disable"),
+		},
+		Server: ServerConfig{
+			Port: utils.GetEnv("SERVER_PORT", "8080"),
 		},
 	}
 }

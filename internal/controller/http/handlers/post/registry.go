@@ -1,15 +1,13 @@
-package route
+package post
 
 import (
-	"blog-api/internal/controller/http/handlers/post"
-
 	"github.com/gin-gonic/gin"
 )
 type PostRoutes struct {
-	handler *post.PostHandler
+	handler *PostHandler
 }
 
-func NewPostRoutes(handler *post.PostHandler) *PostRoutes {
+func NewPostRoutes(handler *PostHandler) *PostRoutes {
 	return &PostRoutes{
 		handler: handler,
 	}
@@ -19,8 +17,10 @@ func NewPostRoutes(handler *post.PostHandler) *PostRoutes {
 func (pr *PostRoutes) Register(r *gin.RouterGroup) {
 	posts := r.Group("/posts")
 	{
+		posts.GET("", pr.handler.GetAllPost)
 		posts.GET("/:id", pr.handler.GetPostById)
 		posts.POST("", pr.handler.CreatePost)
 		posts.PATCH("/:id", pr.handler.UpdatePost)
+		posts.DELETE("/:id", pr.handler.DeletePost)
 	}
 }
